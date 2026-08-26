@@ -1,13 +1,12 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
     <application
-        android:label="swifty_companion"
+        android:label="Swifty Companion"
         android:name="${applicationName}"
         android:icon="@mipmap/ic_launcher">
         <activity
             android:name=".MainActivity"
             android:exported="true"
             android:launchMode="singleTop"
-            android:taskAffinity=""
             android:theme="@style/LaunchTheme"
             android:configChanges="orientation|keyboardHidden|keyboard|screenSize|smallestScreenSize|locale|layoutDirection|fontScale|screenLayout|density|uiMode"
             android:hardwareAccelerated="true"
@@ -26,10 +25,12 @@
             </intent-filter>
         </activity>
         <!-- Catches the OAuth redirect (swiftycompanion://callback) and hands it
-             back to flutter_web_auth_2 — required for AuthService.login() on Android. -->
+             back to flutter_web_auth_2 — required for AuthService.login() on Android.
+             No taskAffinity here: on flutter_web_auth_2 < 5.0.0-alpha.2 (the
+             CustomTabsIntent implementation), taskAffinity="" + singleTop on
+             MainActivity together caused duplicate task instances per login. -->
         <activity android:name="com.linusu.flutter_web_auth_2.CallbackActivity"
-            android:exported="true"
-            android:taskAffinity="">
+            android:exported="true">
             <intent-filter android:label="flutter_web_auth_2">
                 <action android:name="android.intent.action.VIEW" />
                 <category android:name="android.intent.category.DEFAULT" />

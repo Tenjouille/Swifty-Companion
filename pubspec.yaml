@@ -9,7 +9,11 @@ environment:
 dependencies:
   flutter:
     sdk: flutter
-  flutter_web_auth_2: ^5.0.3
+  # Pinned below 5.0.0: the 5.x line's AuthTabIntent (newer Android auth
+  # mechanism) causes duplicate task instances and ignores preferEphemeral
+  # on this device/plugin combo. 4.x uses the older, more battle-tested
+  # CustomTabsIntent implementation instead.
+  flutter_web_auth_2: ^4.1.0
   http: ^1.6.0
   flutter_dotenv: ^5.2.1
 

@@ -36,32 +36,45 @@ class AuthService {
 
     if (code == null) return (null, null);
 
-    final response = await http.post(
-      Uri.parse(tokenUrl),
-      body: {
-        "grant_type": "authorization_code",
-        "client_id" : clientId,
-        "client_secret": clientSecret,
-        "code": code,
-        "redirect_uri": redirectUri
-      }
-    );
-    final data = jsonDecode(response.body);
-    return (data["access_token"] as String?, data["refresh_token"] as String?);
+    try {
+      final response = await http.post(
+        Uri.parse(tokenUrl),
+        body: {
+          "grant_type": "authorization_code",
+          "client_id" : clientId,
+          "client_secret": clientSecret,
+          "code": code,
+          "redirect_uri": redirectUri
+        }
+      );
 
+      if (response.statusCode != 200) return (null, null);
+
+      final data = jsonDecode(response.body);
+      return (data["access_token"] as String?, data["refresh_token"] as String?);
+    } catch (e) {
+      return (null, null);
+    }
   }
 
   Future<(String?, String?)> refreshToken(String refreshToken) async {
-    final response = await http.post(
-      Uri.parse(tokenUrl),
-      body: {
-        "grant_type": "refresh_token",
-        "refresh_token": refreshToken,
-        "client_id" : clientId,
-        "client_secret": clientSecret
-      }
-    );
-    final data = jsonDecode(response.body);
-    return (data["access_token"] as String?, data["refresh_token"] as String?);
-  } 
+    try {
+      final response = await http.post(
+        Uri.parse(tokenUrl),
+        body: {
+          "grant_type": "refresh_token",
+          "refresh_token": refreshToken,
+          "client_id" : clientId,
+          "client_secret": clientSecret
+        }
+      );
+
+      if (response.statusCode != 200) return (null, null);
+
+      final data = jsonDecode(response.body);
+      return (data["access_token"] as String?, data["refresh_token"] as String?);
+    } catch (e) {
+      return (null, null);
+    }
+  }
 }

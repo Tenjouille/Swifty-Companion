@@ -34,7 +34,7 @@ class _LoginPage extends State<LoginPage> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(title: const Text("OAuth Demo")),
+      appBar: AppBar(title: const Text("Swifty Companion")),
       body: Center(
         child: Column(
           mainAxisAlignment: MainAxisAlignment.center,
